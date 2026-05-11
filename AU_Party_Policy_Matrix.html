@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Australian Party Policy Matrix 2025</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Arial,sans-serif;background:#f4f4f4;color:#222;font-size:13px}
+  header{background:#1a1a2e;color:#fff;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  header h1{font-size:18px;font-weight:600;letter-spacing:.01em}
+  header p{font-size:12px;color:#aab;margin-top:4px}
+  .controls{background:#fff;padding:12px 24px;border-bottom:1px solid #ddd;display:flex;gap:8px;flex-wrap:wrap;align-items:center;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  .controls span{font-size:11px;color:#888;margin-right:4px}
+  .controls button{font-size:11px;padding:4px 12px;border-radius:20px;border:1px solid #ccc;background:#fff;color:#555;cursor:pointer;transition:all .15s}
+  .controls button.active{background:#1a1a2e;color:#fff;border-color:#1a1a2e;font-weight:600}
+  .controls button:hover:not(.active){background:#f0f0f0}
+  .table-wrap{overflow-x:auto;padding:16px 24px 32px}
+  table{border-collapse:collapse;min-width:900px;width:100%;background:#fff;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  thead th{padding:10px 12px;font-size:11px;font-weight:700;text-align:center;vertical-align:bottom;position:sticky;z-index:5;border-bottom:2px solid #fff}
+  thead th:first-child{text-align:left;width:140px;background:#1a1a2e;color:#fff}
+  thead th.labor{background:#cc2020;color:#fff}
+  thead th.liberal{background:#1a51a8;color:#fff}
+  thead th.nationals{background:#2a7e3b;color:#fff}
+  thead th.greens{background:#1b7a3e;color:#fff}
+  thead th.onenation{background:#e07b00;color:#fff}
+  thead th.teals{background:#0e7a8a;color:#fff}
+  tbody tr.cat-row td{background:#e8e8e8;font-weight:700;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:#444;padding:7px 12px;border-top:2px solid #999}
+  tbody tr td{padding:10px 12px;border:1px solid #e0e0e0;vertical-align:top;line-height:1.55}
+  tbody tr td:first-child{font-weight:600;font-size:11px;color:#333;background:#f9f9f9;white-space:nowrap}
+  tbody tr.data-row:nth-child(even) td:not(:first-child){filter:brightness(.97)}
+  td.labor{background:#fff5f5}
+  td.liberal{background:#f0f5ff}
+  td.nationals{background:#f0faf3}
+  td.greens{background:#edf8f0}
+  td.onenation{background:#fff8ee}
+  td.teals{background:#eef9fb}
+  .notes{margin:0 24px 32px;background:#fff;border-radius:8px;padding:16px 20px;border:1px solid #ddd;font-size:12px;color:#555;line-height:1.7}
+  .notes strong{color:#333}
+  @media print{.controls{display:none}.table-wrap{padding:0}.notes{page-break-before:always}}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Australian Political Party Policy Matrix — 2025</h1>
+    <p>Compiled from official party websites and documented platforms. Data current as at May 2025 federal election.</p>
+  </div>
+  <div style="font-size:11px;color:#aab;text-align:right">Teals are independents, not a party.<br>Positions reflect shared platform themes.</div>
+</header>
+
+<div class="controls">
+  <span>Filter by topic:</span>
+  <button class="active" data-cat="all">All topics</button>
+  <button data-cat="economy">Economy &amp; tax</button>
+  <button data-cat="energy">Energy &amp; climate</button>
+  <button data-cat="housing">Housing</button>
+  <button data-cat="health">Health &amp; education</button>
+  <button data-cat="immigration">Immigration</button>
+  <button data-cat="integrity">Integrity &amp; democracy</button>
+  <button data-cat="defence">Defence &amp; foreign policy</button>
+</div>
+
+<div class="table-wrap">
+<table id="matrix">
+<thead>
+<tr>
+  <th>Policy area</th>
+  <th class="labor">Labor</th>
+  <th class="liberal">Liberal</th>
+  <th class="nationals">Nationals</th>
+  <th class="greens">Greens</th>
+  <th class="onenation">One Nation</th>
+  <th class="teals">Teals</th>
+</tr>
+</thead>
+<tbody id="tbody"></tbody>
+</table>
+</div>
+
+<div class="notes">
+  <strong>Sources:</strong> Liberal Party — liberal.org.au | Nationals — nationals.org.au | Labor — alp.org.au &amp; CPA Australia 2025 policy tracker | Greens — greens.org.au/policies | One Nation — onenation.org.au/issues | Teals — synthesised from Climate 200 commitments and individual MP platforms (Steggall, Chaney, Spender, Ryan).<br><br>
+  <strong>Notes:</strong> The Teals are independent politicians, not a registered party. Positions reflect shared themes; individual MPs may differ on specifics. All data reflects policies documented during the May 2025 federal election cycle. One Nation's parliamentary presence has grown since May 2025 (Barnaby Joyce joined the party in December 2025) but their documented platform remains as above.
+</div>
+
+<script>
+const data = [
+  {cat:"economy", label:"Economy &amp; Tax", header:true},
+  {cat:"economy", area:"Economic management",
+   labor:"Responsible fiscal policy; modest budget surplus. $1B Economic Resilience Program; 'Buy Australian' push.",
+   liberal:"Cut wasteful spending to reduce inflation; Cost of Living Tax Offset of $1,200; lower taxes as core principle.",
+   nationals:"Lower taxes; turbocharge mining/resources; new free trade agreements; regional manufacturing push.",
+   greens:"Tax big corporations & billionaires to fund services. Fully costed platform via Parliamentary Budget Office.",
+   onenation:"Slash $90B in government spending; return $40B to households; protectionist trade stance; review free trade agreements.",
+   teals:"Fiscally conservative; support free markets; transparency in government spending; reduce waste."},
+  {cat:"economy", area:"Taxation",
+   labor:"Income tax cuts: reduce 16% bracket to 15% (2026) then 14% (2027). $1,000 instant work deduction. 20% HECS debt reduction.",
+   liberal:"Cost of Living Tax Offset up to $1,200. Lower company tax to 25% for all. Remove bracket creep via indexation.",
+   nationals:"Lower, simpler, fairer taxes. Reduce small business tax. $12,000 to hire new apprentices.",
+   greens:"Windfall tax on big corporations; tax billionaires; fix gas tax loopholes (raises $128B); wipe all student debt.",
+   onenation:"Move foreign multinationals to transaction-based tax. Ensure multinationals pay their fair share.",
+   teals:"Generally support existing tax structures; oppose negative gearing removal; favour targeted reform."},
+  {cat:"economy", area:"Cost of living",
+   labor:"Reduce income tax; cheaper medicines on PBS; energy bill relief rebates; cheaper childcare.",
+   liberal:"Rein in spending to bring inflation down. Deliver $1,200 Cost of Living Offset.",
+   nationals:"Tackle supermarket price gouging; cheaper fuel; regional cost of living relief.",
+   greens:"Free childcare; freeze & cap rents; free dental under Medicare; free TAFE & university.",
+   onenation:"$90B spending cuts to return money to households; GST moratorium on new home building materials (5 years).",
+   teals:"Support targeted relief measures; focus on structural reform over cash handouts."},
+
+  {cat:"energy", label:"Energy &amp; Climate", header:true},
+  {cat:"energy", area:"Climate &amp; emissions",
+   labor:"43% emissions reduction by 2030; net zero by 2050; Safeguard Mechanism to cut industrial emissions.",
+   liberal:"Reduce emissions 'as quickly as technology allows'; no specific 2030 target; net zero a 'welcome outcome'. Oppose Net Zero ideology.",
+   nationals:"Balanced approach; no premature coal plant closure; nuclear as part of mix; avoid ideological targets.",
+   greens:"Net zero by 2035. Reinstate $100/tonne carbon price on large polluters. Climate emergency declaration.",
+   onenation:"Abolish net zero targets. Eliminate Dept of Climate Change. Question IPCC climate science. Expand coal & gas.",
+   teals:"Strong climate action. 50–60% emissions cut by 2030 (individual candidates vary). Science-based targets."},
+  {cat:"energy", area:"Energy policy",
+   labor:"Renewables-led transition; Capacity Investment Scheme; home battery subsidies; community energy projects.",
+   liberal:"Balanced energy mix: renewables + gas + nuclear. Lift nuclear ban. No premature coal closures. Cheaper energy as priority.",
+   nationals:"Gas reservation scheme (east coast). Balanced mix with gas, renewables & nuclear. Oppose 'renewables only' approach.",
+   greens:"100% renewable energy. No nuclear, no new gas. Solar for renters. Electrification grants. Phase out coal & gas.",
+   onenation:"Expand coal & gas. Oppose wind/solar subsidies to foreign-owned projects.",
+   teals:"Strong renewables push; oppose nuclear; support household electrification; 80% renewable target by 2030 (some candidates)."},
+
+  {cat:"housing", label:"Housing", header:true},
+  {cat:"housing", area:"Housing affordability",
+   labor:"Help to Buy shared equity scheme; build 1.2M new homes by 2029; social & affordable housing investment. Ban foreign buyers.",
+   liberal:"Reduce immigration to ease demand; cut red tape for developers; oppose new housing taxes.",
+   nationals:"Regional housing focus; infrastructure investment; reduce migration to ease pressure.",
+   greens:"Freeze & cap rents; build public housing; abolish negative gearing & CGT discount; ban foreign buyers; social housing fund.",
+   onenation:"GST moratorium on building materials for homes under $1M. Reduce migration. Ban foreign land ownership.",
+   teals:"Support supply-side reforms; mixed views on negative gearing; community-led planning; regional housing investment."},
+
+  {cat:"health", label:"Health &amp; Education", header:true},
+  {cat:"health", area:"Healthcare",
+   labor:"Strengthen Medicare; expand bulk billing incentives; 50+ urgent care clinics; staged dental into Medicare.",
+   liberal:"Increase GP bulk billing; mental health funding; $9B into Medicare.",
+   nationals:"Regional health workforce; $9B Medicare investment (Coalition); GP incentives for rural/regional practice.",
+   greens:"Extend Medicare to include dental, mental health & eye care. Free dental for all. Wipe HECS for medical graduates in shortage areas.",
+   onenation:"Review $3B of PBS medicines added during COVID. Improve bulk billing. Bonded service for new medical grads.",
+   teals:"Support Medicare strengthening; expand mental health services; back dental/allied health inclusion."},
+  {cat:"health", area:"Education",
+   labor:"Fee-Free TAFE; more university places; HECS 20% reduction; school funding uplift.",
+   liberal:"Support schools & universities; apprentice/trainee incentives ($12,000).",
+   nationals:"Regional education access; apprentice incentives; TAFE support.",
+   greens:"Free university & TAFE. Wipe all student debt. Better pay for teachers. Increase school funding.",
+   onenation:"Oppose wiping student debt. Restore critical thinking in classrooms. Reduce foreign student cap to 50,000/year.",
+   teals:"Support education investment; university access; skilled migration to fill qualification gaps."},
+
+  {cat:"immigration", label:"Immigration", header:true},
+  {cat:"immigration", area:"Immigration",
+   labor:"Maintain orderly migration; reduce net overseas migration from pandemic highs; international student cap.",
+   liberal:"Strengthen border protection; centre 'Australian values' in immigration policy; maintain offshore processing.",
+   nationals:"Reduce migration to ease pressure on regions; protect local jobs.",
+   greens:"Humane refugee policy; end offshore processing; increase humanitarian intake; end boat turn-backs.",
+   onenation:"Cap immigration at 130,000/year. Withdraw from UN Refugee Convention. Reject 'extremist ideologies'. Prioritise Australians for jobs.",
+   teals:"Support skilled & humanitarian migration; back orderly, transparent process; oppose harsh offshore processing."},
+
+  {cat:"integrity", label:"Integrity &amp; Democracy", header:true},
+  {cat:"integrity", area:"Government integrity",
+   labor:"National Anti-Corruption Commission established (2023). Truth in political advertising. AEC transparency.",
+   liberal:"Support accountability measures; oppose 'overreach' in corruption powers.",
+   nationals:"Support anti-corruption measures within Coalition framework.",
+   greens:"Strong anti-corruption commission 'with teeth'. Full political donation disclosure. Truth in advertising laws.",
+   onenation:"Withdraw from key UN organisations. Referendum on free speech in Constitution. Reduce bureaucracy.",
+   teals:"Core issue: strong NACC; donation reform; truth in political advertising; citizen-led policy consultation."},
+
+  {cat:"defence", label:"Defence &amp; Foreign Policy", header:true},
+  {cat:"defence", area:"Defence &amp; foreign policy",
+   labor:"Support AUKUS; strengthen alliances; increase defence spending; engage with region diplomatically.",
+   liberal:"Strong AUKUS commitment; ANZUS alliance central; increase ADF capability; strong border protection.",
+   nationals:"Support AUKUS and coalition defence commitments; regional stability focus.",
+   greens:"End AUKUS. Non-violent conflict resolution. Stop supplying weapons to conflict zones. Increase foreign aid.",
+   onenation:"Australia-first defence strategy; missile arsenal focus; reduce reliance on UN; bilateral approach.",
+   teals:"Support AUKUS broadly; favour diplomacy & multilateralism; transparent defence procurement."},
+];
+
+const keys = ['labor','liberal','nationals','greens','onenation','teals'];
+
+function render(cat){
+  const tb = document.getElementById('tbody');
+  tb.innerHTML = '';
+  data.forEach(r => {
+    if(cat !== 'all' && r.cat !== cat) return;
+    const tr = document.createElement('tr');
+    if(r.header){
+      tr.className = 'cat-row';
+      tr.innerHTML = `<td colspan="7">${r.label}</td>`;
+    } else {
+      tr.className = 'data-row';
+      let cells = `<td>${r.area}</td>`;
+      keys.forEach(k => { cells += `<td class="${k}">${r[k]}</td>`; });
+      tr.innerHTML = cells;
+    }
+    tb.appendChild(tr);
+  });
+}
+
+render('all');
+
+document.querySelectorAll('thead th').forEach(th => th.style.top = '0px');
+
+document.querySelector('.controls').addEventListener('click', e => {
+  const btn = e.target.closest('button');
+  if(!btn) return;
+  document.querySelectorAll('.controls button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  render(btn.dataset.cat);
+});
+</script>
+</body>
+</html>
